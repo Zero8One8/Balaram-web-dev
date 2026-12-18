@@ -87,3 +87,15 @@ section:not(.hero) h2{font-size:clamp(27px,3vw,44px);margin-block:12px}
  .slide iframe[src="svet.html"]{height:82svh;min-height:590px}
  #bots .slide{padding:16px}
 }
+.slide>img,.slide>video,.slide>iframe{align-self:center;width:90%;max-height:74svh;object-fit:contain}
+.slide>iframe[src="gem.html"]{width:min(90%,118svh)}
+.slide>iframe[src="svet.html"],.slide>.studio-live{height:78svh;min-height:0;max-height:78svh;aspect-ratio:auto}
+#studio .picker{position:relative;overflow-x:auto;flex-wrap:nowrap;padding-bottom:9px;scrollbar-color:#44616b transparent;scrollbar-width:thin}
+#studio .picker button{flex:none}
+.flow{display:flex;align-items:stretch;justify-content:center;padding:24px 0;background:radial-gradient(ellipse at center,#193342,transparent 70%)}
+.flow div{flex:1;display:grid;justify-items:center;align-content:start;position:relative;gap:16px;text-align:center;font-size:clamp(13px,1.3vw,18px)}
+.flow svg{stroke:var(--ice);stroke-width:1.35;stroke-linejoin:round;stroke-linecap:round;fill:none;width:clamp(52px,7vw,92px);padding:14px;border:1px solid #456272;border-radius:24%;background:#102532;animation:stage 6s infinite;animation-delay:calc(var(--step)*2s)}
+.flow div:not(:last-child):after{content:'→';position:absolute;right:-10px;top:clamp(12px,2vw,30px);font-size:24px;color:#78b5c6}
+@keyframes stage{0%,30%{box-shadow:0 0 30px #65dbff45;transform:translateY(-4px);border-color:var(--ice)}35%,100%{box-shadow:none}}
+@media(max-width:600px){.flow{margin-inline:-15px}.flow div{padding:0 4px}.flow svg{padding:10px}.flow div:not(:last-child):after{font-size:18px;right:-7px}.slide>.studio-live,.slide>iframe[src="svet.html"]{width:96%}}
+@media(prefers-reduced-motion:reduce){.flow svg{animation:none}}

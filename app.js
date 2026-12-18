@@ -15,6 +15,37 @@ function modal(html){
  $('#detail').innerHTML=html
  $('dialog').showModal()
 }
+const journeys={
+ 'Бот магазина':[['bag','Выбор товара','Choose item'],['message','Заявка менеджеру','Manager alert'],['check','Статус заказа','Order status']],
+ ROLE:[['calendar','21 день уроков','21 days of lessons'],['star','Оплата Stars','Stars checkout'],['book','Читалка с защитой','Secure reader']],
+ 'Balaram Dev':[['calc','Расчёт цены','Quote'],['message','Заявка с сайта','Website request'],['plane','Личный чат','Private chat']],
+ NF100:[['layers','Уровень доступа','Access tier'],['calendar','30 / 60 / 100 дней','30 / 60 / 100 days'],['chart','Прогресс','Progress']],
+ 'Magic Stone · Бот':[['edit','Правка товара','Edit product'],['screen','Витрина сайта','Online store'],['bag','Заказы','Orders']],
+ Diagnostic:[['photo','Два фото','Two photos'],['list','Очередь заявок','Request queue'],['plane','Отправка результата','Deliver results']]
+}
+const symbols={
+ bag:'M5 8h14l2 13H3L5 8M9 10V6a3 3 0 0 1 6 0v4',
+ message:'M3 4h18v13H9l-5 4v-4H3z M7 9h10M7 12h6',
+ check:'M9 12l3 3 8-10M21 12a9 9 0 1 1-7-9',
+ calendar:'M3 5h18v16H3zM7 3v4M17 3v4M3 10h18M7 14h3M14 14h3M7 17h3',
+ star:'M12 2l3 7 7 1-5 5 1 7-6-4-6 4 1-7-5-5 7-1z',
+ book:'M12 6Q7 3 2 5v15q5-2 10 1 5-3 10-1V5q-5-2-10 1v15',
+ calc:'M5 2h14v20H5zM8 6h8M8 11h2M14 11h2M8 15h2M14 15h2M8 18h2M14 18h2',
+ plane:'M2 11L22 3l-4 18-7-6-4 3v-5zM7 13l10-6-6 8',
+ layers:'M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5',
+ chart:'M3 3v18h18M7 17v-5M12 17V7M17 17V4',
+ edit:'M4 16L17 3l4 4L8 20l-5 1zM14 6l4 4',
+ screen:'M2 4h20v13H2zM12 17v4M7 21h10',
+ photo:'M3 3h18v18H3zM3 17l6-6 5 5 3-3 4 4M16 7h1v1h-1z',
+ list:'M3 5h2M8 5h13M3 12h2M8 12h13M3 19h2M8 19h13'
+}
+function flow(name){
+ const steps=journeys[name]
+ if(!steps)return ''
+ return '<div class="flow">'+steps.map(([symbol,ru,eng],n)=>
+  `<div style="--step:${n}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${symbols[symbol]}"/></svg>${t(ru,eng)}</div>`
+ ).join('')+'</div>'
+}
 function gallery(key,list){
  const section=$('#'+key)
  const bot=key==='bots'
@@ -29,10 +60,17 @@ function gallery(key,list){
    button.setAttribute('aria-pressed',String(n===index))
    button.onclick=()=>show(n-index)
   })
+  if(key==='studio'){
+   const active=section.querySelector('[aria-pressed=true]')
+   const bar=active.parentElement
+   bar.scrollLeft=active.offsetLeft-(bar.clientWidth-active.clientWidth)/2
+  }
   const live=['gem.html','svet.html'].includes(data)
   const media=live?`<iframe title="${title}" src="${data}"></iframe>`:data==='fire.mp4'?'<video autoplay muted loop playsinline controls src="fire.mp4"></video>':''
   const recording=bot && /^recordings\/[a-z0-9-]+\.mp4$/.test(item[5]) ? `<video controls playsinline preload="metadata" aria-label="${title}" src="${item[5]}"></video>` : ''
-  const visual=bot ? recording : media || `<img src="${typeof data==='number'?data+'.webp':esc(data)}" alt="${title}">`
+  const studio=key==='studio'
+   ? `<iframe class="studio-live" loading="lazy" title="${title}" src="${esc(link)}" allowfullscreen></iframe>` : ''
+  const visual=bot ? recording || flow(item[0]) : studio || media || `<img src="${typeof data==='number'?data+'.webp':esc(data)}" alt="${title}">`
   section.querySelector('.body').innerHTML=`<div class="slide">${visual}<article><h3>${title}</h3><p>${esc(item[2+i])}</p>${bot?'<button>'+t('Инструкция администратора','Admin guide')+' →</button>':'<a target="_blank" rel="noopener" href="'+esc(link)+'">'+t('Смотреть проект','View project')+' →</a>'}</article></div>`
   if(bot){
    section.querySelector('article button').onclick=()=>modal('<h3>'+title+'</h3>'+data.map(x=>'<p><b>'+esc(x[i])+'</b><br>'+esc(x[2+i])+'</p>').join(''))
@@ -44,7 +82,7 @@ function gallery(key,list){
  section.querySelectorAll('.row button').forEach((b,n)=>b.onclick=()=>show(n?1:-1))
  let start
  section.ontouchstart=e=>start=e.touches[0].clientX
- section.ontouchend=e=>{if(e.target.closest(".showcase"))return;const dx=e.changedTouches[0].clientX-start;if(Math.abs(dx)>65)show(dx<0?1:-1)}
+ section.ontouchend=e=>{if(e.target.closest(".picker, .showcase, video"))return;const dx=e.changedTouches[0].clientX-start;if(Math.abs(dx)>65)show(dx<0?1:-1)}
  show(0)
 }
 fetch('content.json').then(r=>r.json()).then(config=>{

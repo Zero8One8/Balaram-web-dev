@@ -201,36 +201,164 @@
   ],
   "studio": [
     [
-      "Монтажная",
-      "Timeline",
-      "Обрезка фрагментов, переходы и предпросмотр видео.",
-      "Trim clips, configure transitions and preview video.",
-      3,
+      "Обзор",
+      "Overview",
+      "Прокручивайте превью или выберите раздел.",
+      "Scroll the preview or select a section.",
+      2,
+      "preview"
+    ],
+    [
+      "Монтаж",
+      "Editing",
+      "Прокручивайте превью или выберите раздел.",
+      "Scroll the preview or select a section.",
+      2,
       "editor"
     ],
     [
-      "Стили монтажа",
-      "Editing styles",
-      "Семь стилей, субтитры, анимация и управление движением карточек.",
-      "Seven styles, captions, animation and motion controls.",
-      4,
+      "Стили",
+      "Styles",
+      "Прокручивайте превью или выберите раздел.",
+      "Scroll the preview or select a section.",
+      2,
       "effects"
     ],
     [
+      "Панели вокруг героя",
+      "Presenter panels",
+      "Прокручивайте превью или выберите раздел.",
+      "Scroll the preview or select a section.",
+      2,
+      "hero-panels"
+    ],
+    [
+      "Демо",
+      "Demo",
+      "Прокручивайте превью или выберите раздел.",
+      "Scroll the preview or select a section.",
+      2,
+      "modes"
+    ],
+    [
+      "Эффекты",
+      "Effects",
+      "Прокручивайте превью или выберите раздел.",
+      "Scroll the preview or select a section.",
+      2,
+      "extra-effects"
+    ],
+    [
+      "Методика",
+      "Method",
+      "Прокручивайте превью или выберите раздел.",
+      "Scroll the preview or select a section.",
+      2,
+      "method"
+    ],
+    [
+      "Сценарий",
+      "Story",
+      "Прокручивайте превью или выберите раздел.",
+      "Scroll the preview or select a section.",
+      2,
+      "story"
+    ],
+    [
+      "Платформа",
+      "Platform",
+      "Прокручивайте превью или выберите раздел.",
+      "Scroll the preview or select a section.",
+      2,
+      "platform"
+    ],
+    [
+      "Публикация",
+      "Publishing",
+      "Прокручивайте превью или выберите раздел.",
+      "Scroll the preview or select a section.",
+      2,
+      "workflow"
+    ],
+    [
+      "Тарифы",
+      "Pricing",
+      "Прокручивайте превью или выберите раздел.",
+      "Scroll the preview or select a section.",
+      2,
+      "costs"
+    ],
+    [
       "Frame Friends",
       "Frame Friends",
-      "Калькулятор бонусов и создание видеоприглашений.",
-      "Rewards calculator and video invitations.",
-      5,
+      "Прокручивайте превью или выберите раздел.",
+      "Scroll the preview or select a section.",
+      2,
       "friends"
     ],
     [
-      "От идеи до выпуска",
-      "From idea to release",
-      "Сценарий, раскадровка, AI-генерация, сборка и планирование публикаций.",
-      "Scripts, storyboards, AI generation, editing and scheduling.",
+      "Подключение ключей",
+      "API keys",
+      "Прокручивайте превью или выберите раздел.",
+      "Scroll the preview or select a section.",
       2,
-      "preview"
+      "keys"
+    ],
+    [
+      "Экспорт MP4",
+      "MP4 export",
+      "Прокручивайте превью или выберите раздел.",
+      "Scroll the preview or select a section.",
+      2,
+      "access-montage"
+    ],
+    [
+      "APInex",
+      "APInex",
+      "Прокручивайте превью или выберите раздел.",
+      "Scroll the preview or select a section.",
+      2,
+      "access-apinex"
+    ],
+    [
+      "Тексты",
+      "Text",
+      "Прокручивайте превью или выберите раздел.",
+      "Scroll the preview or select a section.",
+      2,
+      "access-text"
+    ],
+    [
+      "Изображения",
+      "Images",
+      "Прокручивайте превью или выберите раздел.",
+      "Scroll the preview or select a section.",
+      2,
+      "access-images"
+    ],
+    [
+      "AI-видео",
+      "AI video",
+      "Прокручивайте превью или выберите раздел.",
+      "Scroll the preview or select a section.",
+      2,
+      "access-video"
+    ],
+    [
+      "Аватары",
+      "Avatars",
+      "Прокручивайте превью или выберите раздел.",
+      "Scroll the preview or select a section.",
+      2,
+      "access-avatar"
+    ],
+    [
+      "Соцсети",
+      "Social networks",
+      "Прокручивайте превью или выберите раздел.",
+      "Scroll the preview or select a section.",
+      2,
+      "access-publish"
     ]
   ],
   "apps": [
