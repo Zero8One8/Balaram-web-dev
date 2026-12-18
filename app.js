@@ -50,6 +50,16 @@ function gallery(key,list){
  const section=$('#'+key)
  const bot=key==='bots'
  section.innerHTML=`<div class="row"><h2>${sections[key]}</h2><small></small><button aria-label="${t('Назад','Previous')}">←</button><button aria-label="${t('Далее','Next')}">→</button></div><div class="picker">${list.map(x=>'<button>'+esc(x[i])+'</button>').join('')}</div><div class="body"></div>`
+ const apps=key==='apps'
+ function picture(x){
+  const src=esc(typeof x[4]==='number'?x[4]+'.webp':x[4])
+  const mobile=/^(builder|magic|moon|portraits|quiz)-page\.webp$/.test(src)?`<source media="(max-width:600px)" srcset="m-${src.replace('.webp','.jpg')}">`:''
+  return `<picture>${mobile}<img src="${src}" alt="${esc(x[i])}" decoding="async"></picture>`
+ }
+ if(apps){
+  section.querySelector('.body').innerHTML=`<div class="slide"><div class="stage" tabindex="0" role="group" aria-label="${sections[key]}"><div class="track">${list.map(picture).join('')}</div></div><article></article></div>`
+  section.querySelector('.stage').onkeydown=e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();show(e.key==='ArrowRight'?1:-1)}}
+ }
  let index=0
  function show(step){
   index=(index+step+list.length)%list.length
@@ -66,26 +76,34 @@ function gallery(key,list){
    bar.scrollLeft=active.offsetLeft-(bar.clientWidth-active.clientWidth)/2
   }
   const live=['gem.html','svet.html'].includes(data)
-  const media=live?`<iframe title="${title}" src="${data}"></iframe>`:data==='fire.mp4'?'<video autoplay muted loop playsinline controls src="fire.mp4"></video>':''
+  const media=live?`<iframe title="${title}" src="${data}?v=5"></iframe>`:data==='fire.mp4'?'<video autoplay muted loop playsinline controls src="fire.mp4"></video>':''
   const recording=bot && /^recordings\/[a-z0-9-]+\.mp4$/.test(item[5]) ? `<video controls playsinline preload="metadata" aria-label="${title}" src="${item[5]}"></video>` : ''
   const studio=key==='studio'
    ? `<iframe class="studio-live" loading="lazy" title="${title}" src="${esc(link)}" allowfullscreen></iframe>` : ''
-  const visual=bot ? recording || flow(item[0]) : studio || media || `<img src="${typeof data==='number'?data+'.webp':esc(data)}" alt="${title}">`
-  section.querySelector('.body').innerHTML=`<div class="slide">${visual}<article><h3>${title}</h3><p>${esc(item[2+i])}</p>${bot?'<button>'+t('Инструкция администратора','Admin guide')+' →</button>':'<a target="_blank" rel="noopener" href="'+esc(link)+'">'+t('Смотреть проект','View project')+' →</a>'}</article></div>`
+  const caption=`<h3>${title}</h3><p>${esc(item[2+i])}</p>${bot?'<button>'+t('Инструкция администратора','Admin guide')+' →</button>':'<a target="_blank" rel="noopener" href="'+esc(link)+'">'+t('Смотреть проект','View project')+' →</a>'}`
+  if(apps){
+   const track=section.querySelector('.track')
+   track.style.transform='translate3d(-'+index*100+'%,0,0)'
+   Array.from(track.children).forEach((pane,n)=>pane.inert=n!==index)
+   section.querySelector('article').innerHTML=caption
+  }else{
+   const visual=bot ? recording || flow(item[0]) : studio || media || picture(item)
+   section.querySelector('.body').innerHTML=`<div class="slide"><div class="stage">${visual}</div><article>${caption}</article></div>`
+  }
   if(bot){
    section.querySelector('article button').onclick=()=>modal('<h3>'+title+'</h3>'+data.map(x=>'<p><b>'+esc(x[i])+'</b><br>'+esc(x[2+i])+'</p>').join(''))
   }else{
-   const img=section.querySelector('img')
-   if(img)img.onclick=()=>modal(img.outerHTML)
+   const img=section.querySelectorAll('img')[apps?index:0]
+   if(img)img.onclick=()=>modal(img.parentElement.outerHTML)
   }
  }
  section.querySelectorAll('.row button').forEach((b,n)=>b.onclick=()=>show(n?1:-1))
  let start
- section.ontouchstart=e=>start=e.touches[0].clientX
- section.ontouchend=e=>{if(e.target.closest(".picker, .showcase, video"))return;const dx=e.changedTouches[0].clientX-start;if(Math.abs(dx)>65)show(dx<0?1:-1)}
+ section.ontouchstart=e=>start=e.touches[0]
+ section.ontouchend=e=>{if(e.target.closest(".picker, .showcase, video"))return;const dx=e.changedTouches[0].clientX-start.clientX;if(Math.abs(dx)>45 && Math.abs(dx)>Math.abs(e.changedTouches[0].clientY-start.clientY))show(dx<0?1:-1)}
  show(0)
 }
-fetch('content.json').then(r=>r.json()).then(config=>{
+fetch('content.json',{cache:'no-cache'}).then(r=>r.json()).then(config=>{
  const services=en?['Website','Telegram bot','Web app','Telegram admin','Payments','Second language']:['Сайт','Telegram-бот','Веб-приложение','Админка в Telegram','Приём оплаты','Второй язык']
  const money=x=>x.toLocaleString('ru-RU')+' ₽'
  $('main').innerHTML=`<section class="hero"><img class="portrait" src="portrait.webp" alt="Balaram"><div class="orbit"></div><small>● &nbsp; Full-stack developer</small><h1>${t('Баларам','Balaram')}</h1><p>${t('Разрабатываю сайты,<br>ботов и приложения','I build websites,<br>bots and web apps')}</p><div class="row"><a class="cta" href="${tg}">${t('Обсудить проект','Discuss a project')} →</a><a href="#sites">　${t('Мои работы','My work')} ↓</a></div></section>

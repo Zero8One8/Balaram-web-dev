@@ -1,7 +1,7 @@
 <!doctype html><meta charset="utf-8"><style>*{margin:0}main,canvas,img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.has-3d img{display:none}</style>
 <main><img src="hero-oak-mineral-ring.webp" alt="101 GEM"></main>
 <script type="module">
-import {mount} from './gem-scene.mjs'
+import {mount} from './gem-scene.mjs?v=5'
 function scatterHeroStones(stones, size, spatial=false) {
   const bodies = stones.map((stone,index) => {
     const direction = index*2.399963+Math.random()*.5;

@@ -63,7 +63,7 @@ export async function mount(card,scatter){
   function draw(ms){
     last=ms;
     const zoom=1-ease(ms/2000)+ease((ms-5650)/2350);
-    const viewHeight=.998*(1-.116*zoom);
+    const viewHeight=.998*(1-.116*zoom)*Math.max(1,1/camera.aspect);
     camera.position.z=viewHeight/(2*Math.tan(14*Math.PI/180));
     const step=ms*.041;
     beads.forEach(({gem,shadow},i)=>{
@@ -91,7 +91,7 @@ export async function mount(card,scatter){
     if(!w||!h)return;
     renderer.setPixelRatio(Math.min(2,devicePixelRatio,2048/w));
     renderer.setSize(w,h,false);
-    camera.aspect=w/h;table.scale.x=Math.max(1,camera.aspect/1.5);camera.updateProjectionMatrix();draw(last);
+    camera.aspect=w/h;table.scale.y=Math.max(1,h/w);table.scale.x=Math.max(1,camera.aspect/1.5);camera.updateProjectionMatrix();draw(last);
   }
   function tick(now){
     start??=now;draw(Math.min(8000,now-start));
