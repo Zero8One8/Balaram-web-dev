@@ -26,7 +26,7 @@ function gallery(key,list){
   section.querySelector('small').textContent=(index+1)+' / '+list.length
   const link=key==='studio'?'https://zero8one8.github.io/AI--site/'+(en?'en.html':'')+'#'+item[5]:item[5]
   const visual=bot?`<div class="phone"><div class="chat"><small>Telegram · Admin Demo</small><p></p>${data.map(x=>'<button>'+esc(x[i])+'</button>').join('')}</div></div>`:`<img src="${typeof data==='number'?data+'.webp':esc(data)}" alt="${title}">`
-  section.querySelector('.body').innerHTML=`<div class="slide">${visual}<article><h3>${title}</h3><p>${esc(item[2+i])}</p>${bot?'<button>'+t('Инструкция администратора','Admin guide')+' ↗</button>':'<a target="_blank" rel="noopener" href="'+esc(link)+'">'+t('Смотреть проект','View project')+' ↗</a>'}</article></div>`
+  section.querySelector('.body').innerHTML=`<div class="slide">${visual}<article><h3>${title}</h3><p>${esc(item[2+i])}</p>${bot?'<button>'+t('Инструкция администратора','Admin guide')+' →</button>':'<a target="_blank" rel="noopener" href="'+esc(link)+'">'+t('Смотреть проект','View project')+' →</a>'}</article></div>`
   if(bot){
    const select=n=>section.querySelector('.chat p').textContent=title+'\n\n'+data[n][2+i]
    section.querySelectorAll('.chat button').forEach((b,n)=>b.onclick=()=>select(n))
@@ -46,11 +46,11 @@ function gallery(key,list){
 fetch('content.json').then(r=>r.json()).then(config=>{
  const services=en?['Website','Telegram bot','Web app','Telegram admin','Payments','Second language']:['Сайт','Telegram-бот','Веб-приложение','Админка в Telegram','Приём оплаты','Второй язык']
  const money=x=>x.toLocaleString('ru-RU')+' ₽'
- $('main').innerHTML=`<section class="hero"><img class="portrait" src="portrait.webp" alt="Balaram"><div class="orbit"></div><small>● &nbsp; Full-stack developer</small><h1>${t('Баларам','Balaram')}</h1><p>${t('Разрабатываю сайты,<br>ботов и приложения','I build websites,<br>bots and web apps')}</p><div class="row"><a class="cta" href="${tg}">${t('Обсудить проект','Discuss a project')} ↗</a><a href="#sites">　${t('Мои работы','My work')} ↓</a></div></section>
+ $('main').innerHTML=`<section class="hero"><img class="portrait" src="portrait.webp" alt="Balaram"><div class="orbit"></div><small>● &nbsp; Full-stack developer</small><h1>${t('Баларам','Balaram')}</h1><p>${t('Разрабатываю сайты,<br>ботов и приложения','I build websites,<br>bots and web apps')}</p><div class="row"><a class="cta" href="${tg}">${t('Обсудить проект','Discuss a project')} →</a><a href="#sites">　${t('Мои работы','My work')} ↓</a></div></section>
  <section id="sites"></section><section id="bots"></section>
  <section><small>Telegram CMS</small><h2>${t('Управление сайтом из Telegram','Run your site from Telegram')}</h2><p>${t('Настрою полное управление содержимым сайта через бота. Обновляйте тексты, фотографии, каталог и цены, принимайте заявки и назначайте менеджеров. Состав команд зависит от проекта.','I build Telegram dashboards for full site content management. Update copy, images, catalog and prices, receive leads and assign managers. Commands vary by project.')}</p></section>
  <section id="studio"></section><section id="calc"><h2>${t('Оценить проект','Estimate your project')}</h2><form><div><select aria-label="${t('Проект','Project')}">${services.slice(0,3).map((v,n)=>'<option>'+v+' · '+money(config.prices[n])+'</option>').join('')}</select>${services.slice(3).map((v,n)=>'<label><input type="checkbox"> '+v+' + '+money(config.prices[n+3])+'</label>').join('')}<output></output><small>${t('Предварительная оценка','Indicative price')}</small></div>
- <div><input required maxlength="100" placeholder="${t('Telegram или email','Telegram or email')}"><textarea required maxlength="900" rows="4" placeholder="${t('Что нужно разработать?','What do you need?')}"></textarea><button class="cta">${t('Отправить заявку','Send request')} ↗</button><p role="status"></p></div></form></section><footer>B / DEV <a href="${tg}">@BroBalaram ↗</a></footer>`
+ <div><input required maxlength="100" placeholder="${t('Telegram или email','Telegram or email')}"><textarea required maxlength="900" rows="4" placeholder="${t('Что нужно разработать?','What do you need?')}"></textarea><button class="cta">${t('Отправить заявку','Send request')} →</button><p role="status"></p></div></form></section><footer>B / DEV <a href="${tg}">@BroBalaram →</a></footer>`
  for(const key of ['sites','bots','studio'])gallery(key,config[key])
  const form=$('form')
  function estimate(){
@@ -74,7 +74,7 @@ fetch('content.json').then(r=>r.json()).then(config=>{
    form.reset()
    estimate()
   }catch{
-   status.innerHTML='<a href="'+tg+'?text='+encodeURIComponent(text)+'">'+t('Доставка не подтверждена. Отправить через Telegram','Delivery unconfirmed. Send via Telegram')+' ↗</a>'
+   status.innerHTML='<a href="'+tg+'?text='+encodeURIComponent(text)+'">'+t('Доставка не подтверждена. Отправить через Telegram','Delivery unconfirmed. Send via Telegram')+' →</a>'
   }finally{button.disabled=false}
  }
  if(Object.hasOwn(sections,location.hash.slice(1)))$(location.hash).scrollIntoView()
