@@ -31,12 +31,10 @@ function gallery(key,list){
   })
   const live=['gem.html','svet.html'].includes(data)
   const media=live?`<iframe title="${title}" src="${data}"></iframe>`:data==='fire.mp4'?'<video autoplay muted loop playsinline controls src="fire.mp4"></video>':''
-  const visual=media||(bot?`<div class="phone"><div class="chat"><small>Telegram · Admin Demo</small><p></p>${data.map(x=>'<button>'+esc(x[i])+'</button>').join('')}</div></div>`:`<img src="${typeof data==='number'?data+'.webp':esc(data)}" alt="${title}">`)
+  const recording=bot && /^recordings\/[a-z0-9-]+\.mp4$/.test(item[5]) ? `<video controls playsinline preload="metadata" aria-label="${title}" src="${item[5]}"></video>` : ''
+  const visual=bot ? recording : media || `<img src="${typeof data==='number'?data+'.webp':esc(data)}" alt="${title}">`
   section.querySelector('.body').innerHTML=`<div class="slide">${visual}<article><h3>${title}</h3><p>${esc(item[2+i])}</p>${bot?'<button>'+t('Инструкция администратора','Admin guide')+' →</button>':'<a target="_blank" rel="noopener" href="'+esc(link)+'">'+t('Смотреть проект','View project')+' →</a>'}</article></div>`
   if(bot){
-   const select=n=>section.querySelector('.chat p').textContent=title+'\n\n'+data[n][2+i]
-   section.querySelectorAll('.chat button').forEach((b,n)=>b.onclick=()=>select(n))
-   select(0)
    section.querySelector('article button').onclick=()=>modal('<h3>'+title+'</h3>'+data.map(x=>'<p><b>'+esc(x[i])+'</b><br>'+esc(x[2+i])+'</p>').join(''))
   }else{
    const img=section.querySelector('img')
@@ -46,7 +44,7 @@ function gallery(key,list){
  section.querySelectorAll('.row button').forEach((b,n)=>b.onclick=()=>show(n?1:-1))
  let start
  section.ontouchstart=e=>start=e.touches[0].clientX
- section.ontouchend=e=>{const dx=e.changedTouches[0].clientX-start;if(Math.abs(dx)>65)show(dx<0?1:-1)}
+ section.ontouchend=e=>{if(e.target.closest(".showcase"))return;const dx=e.changedTouches[0].clientX-start;if(Math.abs(dx)>65)show(dx<0?1:-1)}
  show(0)
 }
 fetch('content.json').then(r=>r.json()).then(config=>{

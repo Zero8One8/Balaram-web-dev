@@ -51,8 +51,8 @@
         [
           "Заявки",
           "Orders",
-          "/inbox — выберите заявку, укажите статус и ответьте покупателю. Пример №104 · В работе.",
-          "/inbox — select an order, set its status and reply. Sample #104 · In progress."
+          "В личном чате откройте /inbox. Для заявки №123 отправьте /status 123 in_progress, затем /reply 123 Ваш текст. Завершите командой /status 123 done.",
+          "Open /inbox in private chat. For request #123 send /status 123 in_progress, then /reply 123 Your message. Finish with /status 123 done."
         ],
         [
           "Товары",
@@ -181,14 +181,20 @@
         [
           "Очередь",
           "Queue",
-          "/admin — откройте очередь и выберите заявку клиента.",
-          "/admin — open the queue and select a request."
+          "Откройте /admin, затем /open 123 для заявки №123. Заполните 13 строк шаблона /finish 123 и отправьте одним сообщением. Для повторной доставки используйте /deliver 123.",
+          "Open /admin, then /open 123 for request #123. Complete all 13 rows of /finish 123 in one message. Retry delivery with /deliver 123."
         ],
         [
           "Справка",
           "Help",
           "/admin_help — посмотрите инструкции по работе с обращениями.",
           "/admin_help — view request handling instructions."
+        ],
+        [
+          "Сайт",
+          "Website",
+          "Откройте /site_orders, выберите заявку и отметьте оплату после получения средств. После передачи результата отметьте выдачу. Редактор текстов открывается через /site.",
+          "Use /site_orders to select a request. Mark payment after receiving funds and confirm delivery after sending results. Edit page text via /site."
         ]
       ]
     ]

@@ -70,3 +70,20 @@ small{font-size:11px;letter-spacing:1px}
 #studio{background:radial-gradient(ellipse at 20% 70%,#203547,#090c10 72%)}
 @media(max-width:990px){nav{display:none}}
 @media(max-width:540px){.picker button{font-size:13px;padding:9px 12px}.slide iframe[src="svet.html"]{aspect-ratio:1}.slide{grid-template-columns:minmax(0,1fr)}}
+section:not(.hero) h2{font-size:clamp(27px,3vw,44px);margin-block:12px}
+.slide{display:flex;flex-direction:column;align-items:stretch;gap:16px;padding:12px 0}
+.slide article{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.slide h3{font-size:21px;margin:0;letter-spacing:-.02em}
+.slide article p{font-size:15px;flex:1;margin:0;line-height:1.4}
+.slide article a,.slide article button{font-size:14px}
+.slide iframe[src="svet.html"]{height:clamp(690px,90vh,1040px);aspect-ratio:auto}
+.slide video{aspect-ratio:16/9;object-fit:contain}
+.slide img{height:auto}
+
+#bots .slide{background:#14212b;border-radius:18px;padding:22px}
+#bots .slide video{max-height:75vh;aspect-ratio:auto;background:#090c10}
+@media(max-width:760px){
+ .slide article{gap:8px}.slide article p{flex-basis:100%}
+ .slide iframe[src="svet.html"]{height:82svh;min-height:590px}
+ #bots .slide{padding:16px}
+}
