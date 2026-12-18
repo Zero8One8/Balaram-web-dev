@@ -62,3 +62,11 @@ small{font-size:11px;letter-spacing:1px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
 .hero .row a:last-child{padding:12px 4px}
 @media(max-width:480px){.hero .row{font-size:14px}.hero .cta{padding:16px 17px}.portrait{object-position:center 22%}}
+.picker{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.picker button{padding:10px 16px;font-size:14px;color:#afbdca}
+.picker [aria-pressed=true]{border-color:var(--ice);color:var(--ice);background:#79e6fc10}
+.slide iframe,.slide video{width:100%;aspect-ratio:1.6;border:0;border-radius:16px;display:block;background:#111}
+.slide video{object-fit:cover}
+#studio{background:radial-gradient(ellipse at 20% 70%,#203547,#090c10 72%)}
+@media(max-width:990px){nav{display:none}}
+@media(max-width:540px){.picker button{font-size:13px;padding:9px 12px}.slide iframe[src="svet.html"]{aspect-ratio:1}.slide{grid-template-columns:minmax(0,1fr)}}

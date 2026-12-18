@@ -20,11 +20,11 @@ async function github(body){
 function valid(data){
  const safe=s=>typeof s==='string'&&s.length>0&&s.length<1500
  return data.prices.length===6&&data.prices.every(n=>Number.isSafeInteger(n)&&n>=0&&n<100000000)&&
- ['sites','studio','bots'].every(k=>Array.isArray(data[k])&&data[k].length&&data[k].every(item=>
+ ['sites','studio','bots','apps'].every(k=>Array.isArray(data[k])&&data[k].length&&data[k].every(item=>
   Array.isArray(item)&&item.slice(0,4).length===4&&item.slice(0,4).every(safe)&&
   (k==='bots'?Array.isArray(item[4])&&item[4].length&&item[4].every(a=>Array.isArray(a)&&a.length===4&&a.every(safe)):
-  (Number.isInteger(item[4])&&item[4]>=0&&item[4]<=5||/^https:\/\//.test(item[4]))&&safe(item[5])&&
-  (k==='sites'?/^https:\/\//.test(item[5]):/^[\w-]+$/.test(item[5])))))
+  (Number.isInteger(item[4])&&item[4]>=0&&item[4]<=5||['gem.html','svet.html','fire.mp4','magic-page.webp','builder-page.webp','moon-page.webp','quiz-page.webp','portraits-page.webp'].includes(item[4])||/^https:\/\//.test(item[4]))&&safe(item[5])&&
+  (k!=='studio'?/^https:\/\//.test(item[5]):/^[\w-]+$/.test(item[5])))))
 }
 async function admin(m){
  const command=m.text||m.caption||''

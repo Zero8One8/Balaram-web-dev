@@ -1,28 +1,264 @@
 {
- "prices":[45000,35000,90000,15000,20000,12000],
- "sites":[
- ["101 GEM","101 GEM","Магазин с каталогом, корзиной и конструктором браслетов. Демонстрационное оформление заказа.","A shop with a catalog, shopping cart and bracelet builder. Demo checkout.",0,"https://zero8one8.github.io/gem2-site/"],
- ["FrameMetodStudio","FrameMetodStudio","Двуязычный сайт видеостудии с интерактивными примерами монтажа и расчётом бонусов.","A bilingual video studio site with interactive editing examples and a rewards calculator.",2,"https://zero8one8.github.io/AI--site/"],
- ["Каталог 101 GEM","101 GEM catalog","Фильтры, карточки и подбор материалов для сборки украшения.","Filters, product cards and material selection for custom jewelry.",1,"https://zero8one8.github.io/gem2-site/catalog/"]
- ],
- "bots":[
- ["Бот магазина","Store bot","Каталог и заявки","Catalog and orders",[
- ["Заявки","Orders","/inbox — выберите заявку, укажите статус и ответьте покупателю. Пример №104 · В работе.","/inbox — select an order, set its status and reply. Sample #104 · In progress."],
- ["Товары","Products","/product — опубликуйте товар в каталоге. Для снятия используйте /hide.","/product — publish a product. Use /hide to remove it."],
- ["Заказы сайта","Website orders","/site_orders — проверьте источник и детали заказа.","/site_orders — check the source and order details."]]],
- ["ROLE","ROLE","Автоматическая выдача уроков и защищённая читалка","Scheduled lessons and secure reader",[
- ["Книга","Book","/admin → Книга, читалка, тетрадь → Загрузить книгу. Выберите PDF.","/admin → Book and reader → Upload book. Choose a PDF."],
- ["Продажи","Sales","/stats — сравните источники переходов и оплаты.","/stats — compare traffic sources and payments."],
- ["Доступ","Access","/readers — проверьте документ и активные сессии.","/readers — check the document and active sessions."]]],
- ["Balaram Dev","Balaram Dev","Управление портфолио и приём заявок","Portfolio management and lead delivery",[
- ["Заявки","Leads","Новые заявки приходят в личный чат администратора. Пример · Сайт, каталог, оплата.","New requests arrive in the admin chat. Example · Store, catalog, payments."],
- ["Цены","Prices","/prices — посмотреть ставки. /price 1 45000 — задать стоимость сайта.","/prices — view rates. /price 1 45000 — set website price."],
- ["Проекты","Projects","/export — получить JSON. Отредактируйте и верните файл с подписью /publish.","/export — get JSON. Edit and send the file back with caption /publish."]]]
- ],
- "studio":[
- ["Монтажная","Timeline","Обрезка фрагментов, переходы и предпросмотр видео.","Trim clips, configure transitions and preview video.",3,"editor"],
- ["Стили монтажа","Editing styles","Семь стилей, субтитры, анимация и управление движением карточек.","Seven styles, captions, animation and motion controls.",4,"effects"],
- ["Frame Friends","Frame Friends","Калькулятор бонусов и создание видеоприглашений.","Rewards calculator and video invitations.",5,"friends"],
- ["От идеи до выпуска","From idea to release","Сценарий, раскадровка, AI-генерация, сборка и планирование публикаций.","Scripts, storyboards, AI generation, editing and scheduling.",2,"preview"]
- ]
+  "prices": [
+    45000,
+    35000,
+    90000,
+    15000,
+    20000,
+    12000
+  ],
+  "sites": [
+    [
+      "101 GEM",
+      "101 GEM",
+      "3D-витрина магазина. Камни падают на дубовую поверхность и собираются в браслет.",
+      "An interactive storefront where stones fall onto oak and form a bracelet.",
+      "gem.html",
+      "https://zero8one8.github.io/gem2-site/"
+    ],
+    [
+      "Агнихотра",
+      "Agnihotra",
+      "Видеофон с живым огнём, расписание и выбор даты участия.",
+      "A cinematic fire backdrop, event schedule and date selection.",
+      "fire.mp4",
+      "https://zero8one8.github.io/agnihotra/"
+    ],
+    [
+      "Светозаръ",
+      "Svetozar",
+      "Интерактивная модель на главной странице. Поверните фигуру мышью или пальцем.",
+      "An interactive homepage model. Drag to rotate the figure.",
+      "svet.html",
+      "https://zero8one8.github.io/Svetozar-page/"
+    ],
+    [
+      "Магия камней",
+      "Magic Stone",
+      "Каталог минералов, сравнение, избранное и магазин с управлением через Telegram.",
+      "Mineral catalog, comparisons, favorites and a Telegram-managed store.",
+      "magic-page.webp",
+      "https://magic-stone.org/"
+    ]
+  ],
+  "bots": [
+    [
+      "Бот магазина",
+      "Store bot",
+      "Каталог и заявки",
+      "Catalog and orders",
+      [
+        [
+          "Заявки",
+          "Orders",
+          "/inbox — выберите заявку, укажите статус и ответьте покупателю. Пример №104 · В работе.",
+          "/inbox — select an order, set its status and reply. Sample #104 · In progress."
+        ],
+        [
+          "Товары",
+          "Products",
+          "/product — опубликуйте товар в каталоге. Для снятия используйте /hide.",
+          "/product — publish a product. Use /hide to remove it."
+        ],
+        [
+          "Заказы сайта",
+          "Website orders",
+          "/site_orders — проверьте источник и детали заказа.",
+          "/site_orders — check the source and order details."
+        ]
+      ]
+    ],
+    [
+      "ROLE",
+      "ROLE",
+      "Автоматическая выдача уроков и защищённая читалка",
+      "Scheduled lessons and secure reader",
+      [
+        [
+          "Книга",
+          "Book",
+          "/admin → Книга, читалка, тетрадь → Загрузить книгу. Выберите PDF.",
+          "/admin → Book and reader → Upload book. Choose a PDF."
+        ],
+        [
+          "Продажи",
+          "Sales",
+          "/stats — сравните источники переходов и оплаты.",
+          "/stats — compare traffic sources and payments."
+        ],
+        [
+          "Доступ",
+          "Access",
+          "/readers — проверьте документ и активные сессии.",
+          "/readers — check the document and active sessions."
+        ]
+      ]
+    ],
+    [
+      "Balaram Dev",
+      "Balaram Dev",
+      "Управление портфолио и приём заявок",
+      "Portfolio management and lead delivery",
+      [
+        [
+          "Заявки",
+          "Leads",
+          "Новые заявки приходят в личный чат администратора. Пример · Сайт, каталог, оплата.",
+          "New requests arrive in the admin chat. Example · Store, catalog, payments."
+        ],
+        [
+          "Цены",
+          "Prices",
+          "/prices — посмотреть ставки. /price 1 45000 — задать стоимость сайта.",
+          "/prices — view rates. /price 1 45000 — set website price."
+        ],
+        [
+          "Проекты",
+          "Projects",
+          "/export — получить JSON. Отредактируйте и верните файл с подписью /publish.",
+          "/export — get JSON. Edit and send the file back with caption /publish."
+        ]
+      ]
+    ],
+    [
+      "NF100",
+      "NF100",
+      "Образовательная платформа на 100 дней. Три уровня доступа, читалка и трекинг.",
+      "100-day learning platform with three access levels, a reader and tracking.",
+      [
+        [
+          "Продукты",
+          "Products",
+          "/admin → Продукты. Выберите уровень и проверьте доступные материалы.",
+          "/admin → Products. Select a tier to review its materials."
+        ],
+        [
+          "Рассылка",
+          "Broadcast",
+          "Откройте рассылки, подготовьте сообщение и проверьте получателей.",
+          "Open broadcasts, prepare the message and check recipients."
+        ],
+        [
+          "Статистика",
+          "Statistics",
+          "Откройте статистику и воронку для оценки прохождения курса.",
+          "Review statistics and the funnel for learner progress."
+        ]
+      ]
+    ],
+    [
+      "Magic Stone · Бот",
+      "Magic Stone · Bot",
+      "Управление витриной, заказами, контентом и промокодами.",
+      "Manage storefront, orders, content and promo codes.",
+      [
+        [
+          "Каталог",
+          "Catalog",
+          "В админке выберите товары, откройте карточку и проверьте цену.",
+          "Open Products in the dashboard, select a product and review pricing."
+        ],
+        [
+          "Промокоды",
+          "Promo codes",
+          "Откройте промокоды и выберите условия скидки.",
+          "Open promo codes and choose discount terms."
+        ],
+        [
+          "Заказы",
+          "Orders",
+          "Выберите заказ и проверьте данные перед обработкой.",
+          "Select an order and review its details before processing."
+        ]
+      ]
+    ],
+    [
+      "Diagnostic",
+      "Diagnostic",
+      "Очередь заявок и уведомления для специалиста.",
+      "Request queue and notifications for specialists.",
+      [
+        [
+          "Очередь",
+          "Queue",
+          "/admin — откройте очередь и выберите заявку клиента.",
+          "/admin — open the queue and select a request."
+        ],
+        [
+          "Справка",
+          "Help",
+          "/admin_help — посмотрите инструкции по работе с обращениями.",
+          "/admin_help — view request handling instructions."
+        ]
+      ]
+    ]
+  ],
+  "studio": [
+    [
+      "Монтажная",
+      "Timeline",
+      "Обрезка фрагментов, переходы и предпросмотр видео.",
+      "Trim clips, configure transitions and preview video.",
+      3,
+      "editor"
+    ],
+    [
+      "Стили монтажа",
+      "Editing styles",
+      "Семь стилей, субтитры, анимация и управление движением карточек.",
+      "Seven styles, captions, animation and motion controls.",
+      4,
+      "effects"
+    ],
+    [
+      "Frame Friends",
+      "Frame Friends",
+      "Калькулятор бонусов и создание видеоприглашений.",
+      "Rewards calculator and video invitations.",
+      5,
+      "friends"
+    ],
+    [
+      "От идеи до выпуска",
+      "From idea to release",
+      "Сценарий, раскадровка, AI-генерация, сборка и планирование публикаций.",
+      "Scripts, storyboards, AI generation, editing and scheduling.",
+      2,
+      "preview"
+    ]
+  ],
+  "apps": [
+    [
+      "Конструктор браслетов",
+      "Bracelet builder",
+      "Подбор бусин, настройка размера и расчёт стоимости украшения.",
+      "Choose beads, adjust the size and calculate the price.",
+      "builder-page.webp",
+      "https://zero8one8.github.io/gem2-site/constructor/"
+    ],
+    [
+      "Лунный календарь",
+      "Moon calendar",
+      "Просмотр фаз Луны по датам.",
+      "Explore lunar phases by date.",
+      "moon-page.webp",
+      "https://magic-stone.org/moon"
+    ],
+    [
+      "Подбор камня",
+      "Stone finder",
+      "Интерактивный опрос с персональной подборкой из каталога.",
+      "Interactive quiz with personalized catalog suggestions.",
+      "quiz-page.webp",
+      "https://magic-stone.org/quiz"
+    ],
+    [
+      "Генератор портретов",
+      "Portrait generator",
+      "Выбор формата, ввод данных и персональный результат с доступом через бота.",
+      "Choose a format, enter details and access a personalized result via Telegram.",
+      "portraits-page.webp",
+      "https://magic-stone.org/portraits"
+    ]
+  ]
 }

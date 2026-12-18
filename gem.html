@@ -1,0 +1,84 @@
+<!doctype html><meta charset="utf-8"><style>*{margin:0}main,canvas,img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.has-3d img{display:none}</style>
+<main><img src="hero-oak-mineral-ring.webp" alt="101 GEM"></main>
+<script type="module">
+import {mount} from './gem-scene.mjs'
+function scatterHeroStones(stones, size, spatial=false) {
+  const bodies = stones.map((stone,index) => {
+    const direction = index*2.399963+Math.random()*.5;
+    const speed = .005+Math.random()*.011;
+    return {
+      landingFrame:35+index*2+Math.floor(Math.random()*18),
+      x:.5+(Math.random()-.5)*.22,
+      y:.51+(Math.random()-.5)*.12,
+      vx:Math.cos(direction)*speed,
+      vy:Math.sin(direction)*speed,
+      radius:stone.offsetWidth/(2*size)+.0025,
+      angle:(Math.random()-.5)*240,
+      bounce:0,
+      track:[]
+    };
+  });
+  const endFrame = 158;
+  for (let step=0;step<=endFrame;step++) {
+    const active = bodies.filter(body => body.landingFrame<=step);
+    for (const body of active) {
+      body.x += body.vx;
+      body.y += body.vy;
+      body.angle += (body.vx+body.vy)*370;
+      body.vx *= .944;
+      body.vy *= .944;
+      body.bounce *= .79;
+    }
+    // Separate contacting circles, then transfer momentum along the contact normal.
+    const passes = step===endFrame ? 26 : 5;
+    for (let pass=0;pass<passes;pass++) {
+      for (let i=0;i<active.length;i++) {
+        const a = active[i];
+        for (let j=i+1;j<active.length;j++) {
+          const b = active[j];
+          const dx = b.x-a.x;
+          const dy = b.y-a.y;
+          const distance = Math.hypot(dx,dy);
+          const overlap = a.radius+b.radius-distance;
+          if (overlap<=0) continue;
+          const nx = distance ? dx/distance : 1;
+          const ny = distance ? dy/distance : 0;
+          a.x -= nx*overlap/2;
+          a.y -= ny*overlap/2;
+          b.x += nx*overlap/2;
+          b.y += ny*overlap/2;
+          const approach = (a.vx-b.vx)*nx+(a.vy-b.vy)*ny;
+          if (approach<=0) continue;
+          const impulse = approach*.81;
+          a.vx -= nx*impulse;
+          a.vy -= ny*impulse;
+          b.vx += nx*impulse;
+          b.vy += ny*impulse;
+          a.bounce = Math.max(a.bounce,Math.min(.028,approach*1.45));
+          b.bounce = Math.max(b.bounce,Math.min(.028,approach*1.45));
+        }
+      }
+      for (const body of active) {
+        const min = body.radius+.035;
+        const max = 1-min;
+        if (body.x<min || body.x>max) body.vx *= -.5;
+        if (body.y<min || body.y>max) body.vy *= -.5;
+        body.x = Math.max(min,Math.min(max,body.x));
+        body.y = Math.max(min,Math.min(max,body.y));
+      }
+    }
+    for (const body of active) {
+      if (step===body.landingFrame || step%2===0 || step===endFrame) {
+        const elapsed = step-body.landingFrame;
+        const landingBounce = elapsed<17 ? Math.sin(elapsed/17*Math.PI)**2*.043 : 0;
+        const lift = step===endFrame ? 0 : Math.max(landingBounce,body.bounce);
+        body.track.push({step,x:body.x,y:body.y-(spatial?0:lift),lift,angle:body.angle});
+      }
+    }
+  }
+  return bodies.map(body => body.track);
+}
+const scene=await mount(document.querySelector('main'),scatterHeroStones)
+scene.play()
+setInterval(()=>scene.play(),9900)
+</script>
