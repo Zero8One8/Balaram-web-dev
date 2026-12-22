@@ -43,32 +43,6 @@
   ],
   "bots": [
     [
-      "Бот магазина",
-      "Store bot",
-      "Каталог и заявки",
-      "Catalog and orders",
-      [
-        [
-          "Заявки",
-          "Orders",
-          "В личном чате откройте /inbox. Для заявки №123 отправьте /status 123 in_progress, затем /reply 123 Ваш текст. Завершите командой /status 123 done.",
-          "Open /inbox in private chat. For request #123 send /status 123 in_progress, then /reply 123 Your message. Finish with /status 123 done."
-        ],
-        [
-          "Товары",
-          "Products",
-          "/product — опубликуйте товар в каталоге. Для снятия используйте /hide.",
-          "/product — publish a product. Use /hide to remove it."
-        ],
-        [
-          "Заказы сайта",
-          "Website orders",
-          "/site_orders — проверьте источник и детали заказа.",
-          "/site_orders — check the source and order details."
-        ]
-      ]
-    ],
-    [
       "ROLE",
       "ROLE",
       "Автоматическая выдача уроков и защищённая читалка",
@@ -91,6 +65,108 @@
           "Access",
           "/readers — проверьте документ и активные сессии.",
           "/readers — check the document and active sessions."
+        ],
+        [
+          "Читалка и тетрадь",
+          "Reader and workbook",
+          "Откройте «Книга, читалка, тетрадь». Загрузите PDF и тетрадь, выберите способ входа и яркость водяного знака.",
+          "Upload a PDF and workbook in the reader menu. Choose the sign-in method and watermark opacity."
+        ],
+        [
+          "Резервная копия",
+          "Backups",
+          "Сохраните копию перед обновлением материалов или включите ежедневное копирование.",
+          "Save a backup before updating content or enable daily backups."
+        ]
+      ]
+    ],
+    [
+      "Magic Stone · Бот",
+      "Magic Stone · Bot",
+      "Управление витриной, заказами, контентом и промокодами.",
+      "Manage storefront, orders, content and promo codes.",
+      [
+        [
+          "Каталог",
+          "Catalog",
+          "В админке выберите товары, откройте карточку и проверьте цену.",
+          "Open Products in the dashboard, select a product and review pricing."
+        ],
+        [
+          "Промокоды",
+          "Promo codes",
+          "Откройте промокоды и выберите условия скидки.",
+          "Open promo codes and choose discount terms."
+        ],
+        [
+          "Заказы",
+          "Orders",
+          "Выберите заказ и проверьте данные перед обработкой.",
+          "Select an order and review its details before processing."
+        ],
+        [
+          "Витрина",
+          "Storefront",
+          "Откройте «Сайт» для настроек витрины. После изменения товара проверьте его в клиентском меню.",
+          "Use Website to adjust the storefront. Check edited products in the customer menu."
+        ],
+        [
+          "Рассылки",
+          "Broadcasts",
+          "Подготовьте сообщение в «Рассылках» и проверьте расписание в «Планировщике».",
+          "Prepare messages in Broadcasts and check the schedule in Planner."
+        ]
+      ]
+    ],
+    [
+      "Biocomputer_bot",
+      "Biocomputer_bot",
+      "Выдача чек-листов и файлов, настройка меню и анализ воронки.",
+      "File delivery, custom menus and funnel analytics.",
+      [
+        [
+          "Файлы и чек-листы",
+          "Files and checklists",
+          "Загрузите файл и присвойте ему ключ, например sleep_plan. По ключу бот найдёт нужный документ.",
+          "Upload a file with a key like sleep_plan so the bot can find it."
+        ],
+        [
+          "Продукты и меню",
+          "Products and menu",
+          "Выберите продукт, добавьте кнопку и задайте действие. Например, кнопка поддержки может открывать контакт.",
+          "Choose a product and assign an action to a button, such as opening a support contact."
+        ],
+        [
+          "Проверка",
+          "Verification",
+          "Проверьте выдачу файла через меню продукта. В разделе «Воронка» посмотрите переходы пользователей.",
+          "Test delivery from the product menu. Open Funnel to check user activity."
+        ]
+      ]
+    ],
+    [
+      "Бот магазина",
+      "Store bot",
+      "Каталог и заявки",
+      "Catalog and orders",
+      [
+        [
+          "Заявки",
+          "Orders",
+          "В личном чате откройте /inbox. Для заявки №123 отправьте /status 123 in_progress, затем /reply 123 Ваш текст. Завершите командой /status 123 done.",
+          "Open /inbox in private chat. For request #123 send /status 123 in_progress, then /reply 123 Your message. Finish with /status 123 done."
+        ],
+        [
+          "Товары",
+          "Products",
+          "/product — опубликуйте товар в каталоге. Для снятия используйте /hide.",
+          "/product — publish a product. Use /hide to remove it."
+        ],
+        [
+          "Заказы сайта",
+          "Website orders",
+          "/site_orders — проверьте источник и детали заказа.",
+          "/site_orders — check the source and order details."
         ]
       ]
     ],
@@ -147,32 +223,6 @@
       ]
     ],
     [
-      "Magic Stone · Бот",
-      "Magic Stone · Bot",
-      "Управление витриной, заказами, контентом и промокодами.",
-      "Manage storefront, orders, content and promo codes.",
-      [
-        [
-          "Каталог",
-          "Catalog",
-          "В админке выберите товары, откройте карточку и проверьте цену.",
-          "Open Products in the dashboard, select a product and review pricing."
-        ],
-        [
-          "Промокоды",
-          "Promo codes",
-          "Откройте промокоды и выберите условия скидки.",
-          "Open promo codes and choose discount terms."
-        ],
-        [
-          "Заказы",
-          "Orders",
-          "Выберите заказ и проверьте данные перед обработкой.",
-          "Select an order and review its details before processing."
-        ]
-      ]
-    ],
-    [
       "Diagnostic",
       "Diagnostic",
       "Очередь заявок и уведомления для специалиста.",
@@ -203,8 +253,8 @@
     [
       "Обзор",
       "Overview",
-      "Прокручивайте превью или выберите раздел.",
-      "Scroll the preview or select a section.",
+      "От сценария до публикации. Выберите раздел, чтобы рассмотреть инструменты.",
+      "From script to publishing. Pick a section to explore its tools.",
       2,
       "preview"
     ],
@@ -271,6 +321,14 @@
       "Scroll the preview or select a section.",
       2,
       "platform"
+    ],
+    [
+      "Что нового",
+      "What’s new",
+      "Одна реплика в разных стилях оформления.",
+      "Compare different treatments of the same line.",
+      2,
+      "whats-new"
     ],
     [
       "Публикация",

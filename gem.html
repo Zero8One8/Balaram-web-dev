@@ -78,7 +78,9 @@ function scatterHeroStones(stones, size, spatial=false) {
   }
   return bodies.map(body => body.track);
 }
+try{
 const scene=await mount(document.querySelector('main'),scatterHeroStones)
 scene.play()
 setInterval(()=>scene.play(),9900)
+}catch(error){document.querySelector("main").classList.remove("has-3d");console.warn(error)}
 </script>
