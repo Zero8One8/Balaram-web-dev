@@ -119,8 +119,8 @@
       ]
     ],
     [
-      "Biocomputer_bot",
-      "Biocomputer_bot",
+      "NF100",
+      "NF100",
       "Выдача чек-листов и файлов, настройка меню и анализ воронки.",
       "File delivery, custom menus and funnel analytics.",
       [
@@ -141,84 +141,6 @@
           "Verification",
           "Проверьте выдачу файла через меню продукта. В разделе «Воронка» посмотрите переходы пользователей.",
           "Test delivery from the product menu. Open Funnel to check user activity."
-        ]
-      ]
-    ],
-    [
-      "Бот магазина",
-      "Store bot",
-      "Каталог и заявки",
-      "Catalog and orders",
-      [
-        [
-          "Заявки",
-          "Orders",
-          "В личном чате откройте /inbox. Для заявки №123 отправьте /status 123 in_progress, затем /reply 123 Ваш текст. Завершите командой /status 123 done.",
-          "Open /inbox in private chat. For request #123 send /status 123 in_progress, then /reply 123 Your message. Finish with /status 123 done."
-        ],
-        [
-          "Товары",
-          "Products",
-          "/product — опубликуйте товар в каталоге. Для снятия используйте /hide.",
-          "/product — publish a product. Use /hide to remove it."
-        ],
-        [
-          "Заказы сайта",
-          "Website orders",
-          "/site_orders — проверьте источник и детали заказа.",
-          "/site_orders — check the source and order details."
-        ]
-      ]
-    ],
-    [
-      "Balaram Dev",
-      "Balaram Dev",
-      "Управление портфолио и приём заявок",
-      "Portfolio management and lead delivery",
-      [
-        [
-          "Заявки",
-          "Leads",
-          "Новые заявки приходят в личный чат администратора. Пример · Сайт, каталог, оплата.",
-          "New requests arrive in the admin chat. Example · Store, catalog, payments."
-        ],
-        [
-          "Цены",
-          "Prices",
-          "/prices — посмотреть ставки. /price 1 45000 — задать стоимость сайта.",
-          "/prices — view rates. /price 1 45000 — set website price."
-        ],
-        [
-          "Проекты",
-          "Projects",
-          "/export — получить JSON. Отредактируйте и верните файл с подписью /publish.",
-          "/export — get JSON. Edit and send the file back with caption /publish."
-        ]
-      ]
-    ],
-    [
-      "NF100",
-      "NF100",
-      "Образовательная платформа на 100 дней. Три уровня доступа, читалка и трекинг.",
-      "100-day learning platform with three access levels, a reader and tracking.",
-      [
-        [
-          "Продукты",
-          "Products",
-          "/admin → Продукты. Выберите уровень и проверьте доступные материалы.",
-          "/admin → Products. Select a tier to review its materials."
-        ],
-        [
-          "Рассылка",
-          "Broadcast",
-          "Откройте рассылки, подготовьте сообщение и проверьте получателей.",
-          "Open broadcasts, prepare the message and check recipients."
-        ],
-        [
-          "Статистика",
-          "Statistics",
-          "Откройте статистику и воронку для оценки прохождения курса.",
-          "Review statistics and the funnel for learner progress."
         ]
       ]
     ],
@@ -421,28 +343,12 @@
   ],
   "apps": [
     [
-      "Конструктор браслетов",
+      "Калькулятор браслетов",
       "Bracelet builder",
       "Подбор бусин, настройка размера и расчёт стоимости украшения.",
       "Choose beads, adjust the size and calculate the price.",
       "builder-page.webp",
       "https://zero8one8.github.io/gem2-site/constructor/"
-    ],
-    [
-      "Лунный календарь",
-      "Moon calendar",
-      "Просмотр фаз Луны по датам.",
-      "Explore lunar phases by date.",
-      "moon-page.webp",
-      "https://magic-stone.org/moon"
-    ],
-    [
-      "Подбор камня",
-      "Stone finder",
-      "Интерактивный опрос с персональной подборкой из каталога.",
-      "Interactive quiz with personalized catalog suggestions.",
-      "quiz-page.webp",
-      "https://magic-stone.org/quiz"
     ],
     [
       "Генератор портретов",

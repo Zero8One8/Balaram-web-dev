@@ -53,25 +53,23 @@ const demos={
  'Magic Stone · Бот':[
  ['Витрина','Storefront','💎 Витрина|🛒 Корзина|🎯 Квиз: подобрать камень|🔎 Поиск|🔮 Совместимость|📚 База знаний|🌅 Камень дня|✨ Портрет судьбы|Судьба отношений|🌙 Фаза Луны|Диагностика|✨ Услуги|👤 Мой профиль|FAQ|Связь с мастером|Сайт magic-stone.org','Покупатель проходит квиз, выбирает камень, собирает корзину и связывается с мастером.','Shoppers take a quiz, select a stone, fill the cart and contact the maker.'],
  ['Админ-панель','Admin panel','📦 Заказы|💎 Товары|📚 Контент|🎟 Промокоды|📊 Статистика|📣 Рассылки|📥 Экспорт|⚙ Настройки|Как пользоваться админкой|Планировщик|Диагностика|🌐 Сайт|Портрет судьбы|Судьба отношений','Владелец управляет товарами и заказами, обновляет сайт и планирует рассылки из Telegram.','The owner manages orders, updates the website and schedules broadcasts in Telegram.']],
- Biocomputer_bot:[
+ NF100:[
  ['Админ-панель','Admin panel','📝 Тексты|🧩 Продукты и меню|👥 Пользователи|📣 Рассылка|📊 Статистика|📈 Воронка|📎 Загрузить файл|Список файлов|📖 Инструкция|← Выход','Загрузите чек-лист, привяжите его к продукту и посмотрите, как пользователи проходят воронку.','Upload a checklist, link it to a product and review the user funnel.'],
  ['Инструкция','Guide','Файлы и чек-листы|Продукты и кнопки|Действия кнопок|Тексты и рассылки|Отчёты и проверка|🏠 Админ-панель','Встроенная справка объясняет связи между продуктом, файлом и кнопкой на примерах sleep и sleep_plan.','The built-in guide shows how product keys like sleep connect to files like sleep_plan.']]
 }
 function demo(name,n){
- const x=demos[name][n],wide=name!=='ROLE'&&!(name==='Biocomputer_bot'&&n)
- return `<div class="case"><div class="phone"><strong>‹　 ${name==='ROLE'?'Yours_role':name}　 ⋮</strong><div class="keys ${wide?'pair':''}">${x[2].split('|').map(k=>'<span>'+esc(k)+'</span>').join('')}</div></div><div class="story"><small>${t('Реконструкция меню','Menu reconstruction')} · 0${n+1} / 02</small><h3>${x[i]}</h3><p>${x[3+i]}</p><div>${demos[name].map((y,j)=>`<button data-panel="${j}" aria-pressed="${j===n}">${y[i]}</button>`).join('')}</div></div></div>`
+ const x=demos[name][n],wide=name!=='ROLE'&&!(name==='NF100'&&n)
+ return `<div class="case"><div class="phone"><strong>‹　 ${name==='ROLE'?'Yours_role':name==='NF100'?'Biocomputer_bot':name}　 ⋮</strong><div class="keys ${wide?'pair':''}">${x[2].split('|').map(k=>'<span>'+esc(k)+'</span>').join('')}</div></div><div class="story"><small>${t('Реконструкция меню','Menu reconstruction')} · 0${n+1} / 02</small><h3>${x[i]}</h3><p>${x[3+i]}</p><div>${demos[name].map((y,j)=>`<button data-panel="${j}" aria-pressed="${j===n}">${y[i]}</button>`).join('')}</div></div></div>`
 }
 
 function gallery(key,list){
  const section=$('#'+key)
  const bot=key==='bots'
- section.innerHTML=`<div class="row"><h2>${sections[key]}</h2><small></small><button aria-label="${t('Назад','Previous')}">←</button><button aria-label="${t('Далее','Next')}">→</button></div><div class="picker">${list.map(x=>'<button>'+esc(x[i])+'</button>').join('')}</div><div class="body"></div>`
+ section.innerHTML=`<div class="row"><h2>${sections[key]}</h2><small></small><button aria-label="${t('Назад','Previous')}">←</button><button aria-label="${t('Далее','Next')}">→</button></div><div class="picker" ${key==='studio'?'hidden':''}>${list.map(x=>'<button>'+esc(x[i])+'</button>').join('')}</div><div class="body"></div>`
  const apps=key==='apps'
  function picture(x){
-  if(x[4]==='moon-page.webp')return '<div class="moon"></div>'
   const src=esc(typeof x[4]==='number'?x[4]+'.webp':x[4])
-  const mobile=/^(builder|magic|moon|portraits|quiz)-page\.webp$/.test(src)?`<source media="(max-width:600px)" srcset="m-${src.replace('.webp','.jpg')}">`:''
-  return `<picture>${mobile}<img src="${src}" alt="${esc(x[i])}" decoding="async"></picture>`
+  return `<picture><img src="${src}" alt="${esc(x[i])}" decoding="async"></picture>`
  }
  if(apps){
   section.querySelector('.body').innerHTML=`<div class="slide"><div class="stage" tabindex="0" role="group" aria-label="${sections[key]}"><div class="track">${list.map(picture).join('')}</div></div><article></article></div>`
@@ -82,26 +80,19 @@ function gallery(key,list){
   index=(index+step+list.length)%list.length
   const item=list[index],title=esc(item[i]),data=item[4]
   section.querySelector('small').textContent=(index+1)+' / '+list.length
-  const link=key==='studio'?'https://zero8one8.github.io/AI--site/'+(en?'en.html':'')+'#'+item[5]:item[5]
+  const link=key==='studio'?'https://zero8one8.github.io/AI--site/'+'#'+item[5]:item[5]
   section.querySelectorAll('.picker button').forEach((button,n)=>{
    button.setAttribute('aria-pressed',String(n===index))
    button.onclick=()=>show(n-index)
   })
-  if(key==='studio'){
-   const active=section.querySelector('[aria-pressed=true]')
-   const bar=active.parentElement
-   bar.scrollLeft=active.offsetLeft-(bar.clientWidth-active.clientWidth)/2
-  }
   const live=['gem.html','svet.html'].includes(data)
-  const media=live?`<iframe title="${title}" src="${data}?v=6"></iframe>`:data==='fire.mp4'?'<iframe title="Агнихотра" src="fire.html?v=6" allow="autoplay"></iframe>':''
+  const media=data==='magic-page.webp'?`<iframe title="${title}" src="moon.html?lang=${en?'en':'ru'}"></iframe>`:live?`<iframe title="${title}" src="${data}?v=6"></iframe>`:data==='fire.mp4'?'<iframe title="Агнихотра" src="fire.html?v=6" allow="autoplay"></iframe>':''
   const recording=bot && /^recordings\/[a-z0-9-]+\.mp4$/.test(item[5]) ? `<video controls playsinline preload="metadata" aria-label="${title}" src="${item[5]}"></video>` : ''
   const studio=key==='studio'
-   ? `<picture class="preview"><source media="(max-width:700px)" srcset="small-${en?'en':'ru'}-${esc(item[5])}.webp"><img loading="lazy" alt="${title}" src="ai-${en?'en':'ru'}-${esc(item[5])}.webp"></picture>` : ''
+   ? `<picture class="preview"><img loading="lazy" alt="${title}" src="ai-ru-${esc(item[5])}.webp"></picture>` : ''
   const caption=`<h3>${title}</h3><p>${esc(item[2+i])}</p>${bot?'<button>'+t('Инструкция администратора','Admin guide')+' →</button>':'<a target="_blank" rel="noopener" href="'+esc(link)+'">'+t('Смотреть проект','View project')+' →</a>'}`
   if(apps){
    const track=section.querySelector('.track')
-   const moon=track.children[index].matches('.moon')?track.children[index]:null
-   if(moon&&!moon.children.length)moon.innerHTML='<iframe title="'+title+'" src="moon.html?lang='+(en?"en":"ru")+'"></iframe>'
    track.style.transform='translate3d(-'+index*100+'%,0,0)'
    Array.from(track.children).forEach((pane,n)=>pane.inert=n!==index)
    section.querySelector('article').innerHTML=caption
@@ -111,6 +102,9 @@ function gallery(key,list){
   }
   if(bot){
    const stage=section.querySelector('.stage')
+   if(!recording&&item[0]==='Diagnostic'){
+    stage.innerHTML=`<div class="case diagnostic"><img src="diagnostic-welcome.webp" alt="${title}"><div class="story"><h3>${t('Как устроена заявка','How requests work')}</h3><ol><li>${t('Пользователь выбирает первичную или повторную заявку.','The user chooses a first or repeat request.')}</li><li>${t('Бот принимает оплату в Telegram Stars.','The bot accepts payment in Telegram Stars.')}</li><li>${t('После оплаты бот запрашивает два фото в полный рост.','After payment the bot requests two full-length photos.')}</li></ol></div></div>`
+   }
    if(!recording&&demos[item[0]]){
     const render=n=>{
      stage.innerHTML=demo(item[0],n)

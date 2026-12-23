@@ -118,3 +118,8 @@ section:not(.hero) h2{font-size:clamp(27px,3vw,44px);margin-block:12px}
  .phone{width:min(100%,320px);font-size:12px}.keys span{padding:8px 2px}
  .stage .preview img{object-position:center}
 }
+#studio .picker[hidden]{display:none}
+#apps .stage img{object-fit:contain;object-position:center}
+.stage .diagnostic img{width:min(46%,48svh);height:auto;object-fit:contain;border-radius:18px}
+.diagnostic li{margin-block:9px}
+@media(max-width:700px){.stage .diagnostic img{width:min(100%,42svh)}.diagnostic ol{text-align:left}}
