@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://zero8one8.github.io/Balaram-web-dev/sitemap.xml

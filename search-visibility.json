@@ -1,0 +1,15 @@
+{
+  "mode": "public",
+  "site_url": "https://zero8one8.github.io/Balaram-web-dev/",
+  "output": ".",
+  "name": "Баларам · Web Developer",
+  "description": "Портфолио веб-разработчика с сайтами, интерактивными каталогами и видеоинструментами.",
+  "pages": [
+    {
+      "path": "",
+      "source": "index.html",
+      "description": "Портфолио Баларама. Сайты, интерактивные каталоги и инструменты для создания видео."
+    }
+  ],
+  "existing_sitemap": false
+}
